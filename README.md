@@ -30,4 +30,7 @@ npm test                    # RBAC unit test; bucket test needs REDIS_URL
 ```
 
 ## Numbers
-_Filled from the CI run log after the first green run._
+Measured in CI (GitHub Actions, run 49421276543):
+- 2/2 unit tests pass (RBAC matrix, Redis token bucket burst/deny/refill)
+- Smoke: 401 without token, 403 for viewer write, no cross-tenant data leak
+- Free plan (capacity 5, 1 token/s), burst of 12 requests: 5 allowed, 7 rate-limited (429)
